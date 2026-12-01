@@ -55,7 +55,7 @@ export default function BuildingPage() {
         </div>
       </section>
 
-      <section id="quote" aria-labelledby="quote-title" className="scroll-mt-6 bg-paper">
+      <section id="quote" aria-labelledby="quote-title" className="bg-paper">
         <div className="gutter grid gap-10 py-20 md:grid-cols-12 md:py-28">
           <div className="md:col-span-4">
             <h2 id="quote-title" className="font-display text-6xl font-extrabold leading-[0.85] md:text-7xl">
