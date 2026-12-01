@@ -22,26 +22,54 @@ const ease = [0.2, 0.7, 0.1, 1] as const;
 
 /**
  * The homepage opener: a three-line refrain, one trade per line, each line a
- * link, beside Wilfred's portrait. This is the page's single orchestrated
- * motion moment.
+ * link, beside Wilfred's round portrait. This is the page's single
+ * orchestrated motion moment.
  */
 export function Hero({ lines, portrait, name, role }: Props) {
   const reduce = useReducedMotion();
 
   return (
-    <section className="gutter grid gap-10 pb-16 pt-10 md:grid-cols-12 md:items-end md:gap-8 md:pb-24 md:pt-16">
-      <h1 className="font-display font-extrabold leading-[0.88] tracking-[-0.01em] text-[clamp(3.4rem,8.2vw,8.75rem)] md:col-span-8">
+    <section className="gutter grid gap-8 pb-14 pt-8 md:grid-cols-12 md:items-center md:gap-8 md:pb-24 md:pt-16">
+      {/* On phones the portrait reads as a byline above the headline. */}
+      <figure className="flex items-center gap-4 md:order-2 md:col-span-4 md:flex-col md:items-start md:gap-0">
+        <motion.div
+          className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-full bg-rule sm:w-24 md:w-full md:max-w-[22rem]"
+          initial={{ clipPath: "circle(0% at 50% 50%)" }}
+          animate={{ clipPath: "circle(50% at 50% 50%)" }}
+          transition={{ duration: 1.2, ease, delay: 0.3 }}
+        >
+          <Image
+            src={portrait}
+            alt={`Portrait of ${name}`}
+            fill
+            preload
+            placeholder="blur"
+            sizes="(min-width: 768px) 30vw, 96px"
+            // The source photo is a wide street scene; zoom in on Wilfred.
+            className="origin-[50%_62%] scale-[1.9] object-cover"
+            style={{ objectPosition: "50% 70%" }}
+          />
+        </motion.div>
+        <figcaption className="md:mt-5">
+          <span className="block font-display text-2xl font-bold leading-none md:text-3xl">
+            {name}
+          </span>
+          <span className="mt-1 block text-base text-mortar">{role}</span>
+        </figcaption>
+      </figure>
+
+      <h1 className="font-display text-[12.2vw] font-extrabold leading-[0.95] tracking-[-0.01em] md:order-1 md:col-span-8 md:text-[clamp(3.4rem,8.2vw,8.75rem)] md:leading-[0.9]">
         {lines.map((line, i) => {
           const last = i === lines.length - 1;
           return (
             <Reveal key={line.href} index={i}>
               <Link
                 href={line.href}
-                className={`group flex items-end justify-between gap-6 pt-1 hover:text-ink-soft ${
-                  i > 0 ? "border-t border-rule" : ""
+                className={`group flex items-end justify-between gap-6 hover:text-ink-soft ${
+                  i > 0 ? "border-t border-rule pt-[0.12em]" : ""
                 }`}
               >
-                <span>
+                <span className="whitespace-nowrap">
                   {last ? line.text.replace(/\.$/, "") : line.text}
                   {last && (
                     <motion.span
@@ -62,38 +90,13 @@ export function Hero({ lines, portrait, name, role }: Props) {
           );
         })}
       </h1>
-
-      <motion.figure
-        className="md:col-span-4"
-        initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-        animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-        transition={{ duration: 1.2, ease, delay: 0.35 }}
-      >
-        <div className="relative aspect-[4/5] max-h-[70vh] w-full overflow-hidden bg-rule">
-          <Image
-            src={portrait}
-            alt={`Portrait of ${name}`}
-            fill
-            preload
-            placeholder="blur"
-            sizes="(min-width: 768px) 33vw, 100vw"
-            // The source photo is a wide street scene; zoom in on Wilfred.
-            className="origin-[50%_78%] scale-[1.7] object-cover"
-            style={{ objectPosition: "50% 70%" }}
-          />
-        </div>
-        <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-base">
-          <span className="font-display text-2xl font-bold">{name}</span>
-          <span className="text-mortar">{role}</span>
-        </figcaption>
-      </motion.figure>
     </section>
   );
 }
 
 function Reveal({ index, children }: { index: number; children: React.ReactNode }) {
   return (
-    <span className="block overflow-hidden pb-[0.04em]">
+    <span className="block overflow-hidden pb-[0.1em]">
       <motion.span
         className="block"
         initial={{ y: "105%" }}

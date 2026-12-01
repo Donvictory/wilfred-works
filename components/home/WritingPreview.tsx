@@ -40,7 +40,7 @@ export function WritingPreview({ books }: { books: Book[] }) {
             <BookCover
               key={b.slug}
               book={b}
-              className={`w-[30%] max-w-48 text-[9px] sm:text-[12px] lg:text-[15px] ${tilts[i % tilts.length]} origin-bottom`}
+              className={`w-[30%] max-w-48 text-[2.1vw] sm:text-[12px] lg:text-[15px] ${tilts[i % tilts.length]} origin-bottom`}
             />
           ))}
         </div>
