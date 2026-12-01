@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Placeholder photography. Remove once real photos live in /public.
+    // Object form (no `search` key) so Unsplash sizing query strings are allowed.
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
+    qualities: [75],
+  },
   turbopack: {
     rules: {
       "*.css": {
